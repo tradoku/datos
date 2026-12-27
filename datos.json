@@ -1,0 +1,44 @@
+{
+ "leidos": {
+  "pib-2026-12-23": {
+   "crecimiento": 4.3
+  },
+  "pce-2026-12-23": {
+   "subyacente_mensual": 0.2,
+   "general_anual": 3.8,
+   "subyacente_anual": 3.4
+  },
+  "ventas-2026-12-16": {
+   "total": 0.0
+  },
+  "fomc-2026-12-09": {
+   "rango": [
+    4,
+    4.25
+   ]
+  }
+ },
+ "bls": {
+  "ipc|2026-11": {
+   "general_mensual": -0.1,
+   "general_anual": 3.7,
+   "subyacente_mensual": 0.2,
+   "subyacente_anual": 2.9
+  },
+  "ipp|2026-11": {
+   "mensual": -0.1,
+   "anual": 5.7
+  },
+  "nominas|2026-11": {
+   "empleos": -6000.0,
+   "paro": 4.0,
+   "salarios_mensual": 0.2,
+   "salarios_anual": 3.0
+  },
+  "jolts|2026-10": {
+   "vacantes": 7739000.0,
+   "renuncias": 2.1
+  }
+ },
+ "revisado": "2026-12-27T16:36:43+00:00"
+}

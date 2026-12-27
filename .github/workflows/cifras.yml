@@ -1,0 +1,36 @@
+name: Cifras
+# Horas en UTC, con margen: 08:30, 10:00 y 14:00 de Nueva York, en verano y en invierno.
+# Si no hay ninguna publicación cerca, termina en segundos.
+on:
+  schedule:
+    - cron: "47 11,12,13,14,16,17,18 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      ahora: {description: Repasar todo ahora, type: boolean, default: true}
+permissions: {contents: write, pages: write, id-token: write}
+concurrency: {group: cifras, cancel-in-progress: false}
+jobs:
+  primera:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    timeout-minutes: 150
+    outputs: {sigue: "${{ steps.p.outputs.sigue }}"}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: {ref: main}
+      - id: p
+        uses: ./.github/actions/pasada
+        with: {bls: "${{ secrets.BLS_KEY }}", ahora: "${{ inputs.ahora }}"}
+  segunda:
+    needs: primera
+    if: needs.primera.outputs.sigue == 'si'
+    runs-on: ubuntu-latest
+    environment: github-pages
+    timeout-minutes: 150
+    outputs: {sigue: "${{ steps.p.outputs.sigue }}"}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: {ref: main}
+      - id: p
+        uses: ./.github/actions/pasada
+        with: {bls: "${{ secrets.BLS_KEY }}"}
